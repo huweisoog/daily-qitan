@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第001期 · 太平洋4000米漆黑海底的“天然电池” | 每日奇谈</title>
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --paper: #fffdf9;
+      --text: #22201d;
+      --muted: #6c655c;
+      --border: #e7dfd2;
+      --accent: #b8532a;
+      --accent-soft: #f7eae3;
+      --en-bg: #f1f6fb;
+      --en-border: #cfe0f2;
+      --en-accent: #225c96;
+      --kr-bg: #f7f3fb;
+      --kr-border: #dfd1ef;
+      --kr-accent: #6c3fa0;
+      --quote-bg: #f4efe6;
+      --shadow: 0 10px 34px rgba(34, 32, 29, 0.06);
+    }
+    body.dark {
+      --bg: #11141a;
+      --paper: #191e27;
+      --text: #e6e2da;
+      --muted: #9da4b2;
+      --border: #2a3140;
+      --accent: #e08358;
+      --accent-soft: #2b211d;
+      --en-bg: #162230;
+      --en-border: #263d57;
+      --en-accent: #6cb0f5;
+      --kr-bg: #20192b;
+      --kr-border: #3a2b52;
+      --kr-accent: #b892ec;
+      --quote-bg: #212734;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.88;
+      font-size: 16.5px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #e3a24c);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .container {
+      max-width: 820px;
+      margin: 28px auto 64px;
+      padding: 0 18px;
+    }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 44px 48px 52px;
+    }
+    @media (max-width: 680px) {
+      article { padding: 26px 20px 36px; border-radius: 14px; }
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      font-size: clamp(24px, 4vw, 33px);
+      line-height: 1.38;
+      margin: 0 0 14px;
+      letter-spacing: 0.01em;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 30px;
+    }
+    .toc-pills a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .toc-pills a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    h2 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 22px;
+      margin: 38px 0 16px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+      line-height: 1.4;
+    }
+    h3 {
+      font-size: 17px;
+      margin: 22px 0 10px;
+    }
+    p { margin: 0 0 16px; text-align: justify; }
+    strong { color: var(--text); font-weight: 700; }
+    .lead {
+      font-size: 17.5px;
+      line-height: 1.92;
+    }
+    .data-card {
+      background: var(--quote-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 24px 0;
+    }
+    .data-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .data-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    .data-card li { margin-bottom: 8px; }
+    .callout-end {
+      background: linear-gradient(135deg, var(--accent-soft), var(--quote-bg));
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 26px 0;
+      border: 1px solid var(--border);
+    }
+    .sources {
+      background: var(--quote-bg);
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+    .sources ol { margin: 8px 0 0; padding-left: 20px; }
+    .sources li { margin-bottom: 8px; }
+    .lang-section {
+      margin-top: 38px;
+      border-radius: 16px;
+      padding: 26px 28px;
+      border: 1px solid var(--border);
+    }
+    .lang-en {
+      background: var(--en-bg);
+      border-color: var(--en-border);
+    }
+    .lang-en h2 {
+      border-left-color: var(--en-accent);
+      color: var(--en-accent);
+      margin-top: 0;
+    }
+    .lang-kr {
+      background: var(--kr-bg);
+      border-color: var(--kr-border);
+    }
+    .lang-kr h2 {
+      border-left-color: var(--kr-accent);
+      color: var(--kr-accent);
+      margin-top: 0;
+    }
+    .lang-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lang-header h2 { margin-bottom: 0; }
+    .quiz-btn {
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 12.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .en-story {
+      background: var(--paper);
+      border: 1px solid var(--en-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+    .en-story h4 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--en-accent);
+    }
+    .translation {
+      color: var(--muted);
+      font-size: 14.5px;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    body.hide-trans .translation {
+      filter: blur(6px);
+      opacity: 0.35;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.hide-trans .translation:hover {
+      filter: none;
+      opacity: 1;
+    }
+    .expr-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .expr-item {
+      background: var(--paper);
+      border: 1px solid var(--en-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .expr-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .expr-term {
+      font-weight: 700;
+      color: var(--en-accent);
+      font-size: 16px;
+    }
+    .expr-pos {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .expr-ex {
+      font-size: 14.5px;
+      margin: 4px 0 2px;
+      font-family: Georgia, serif;
+    }
+    .kr-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--kr-border);
+      margin-bottom: 20px;
+      font-size: 14.5px;
+    }
+    .kr-table th, .kr-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .kr-table th {
+      background: color-mix(in srgb, var(--kr-accent) 10%, var(--paper));
+      color: var(--kr-accent);
+      font-weight: 700;
+    }
+    .kr-word {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--kr-accent);
+    }
+    .kr-pron {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .kr-card {
+      background: var(--paper);
+      border: 1px solid var(--kr-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+    }
+    .kr-sent {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--kr-accent);
+      margin-bottom: 4px;
+    }
+    .kr-tip {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .footer-nav {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../每日奇谈-总目录.html">
+        <span>每日奇谈</span>
+        <span class="brand-badge">第 001 期</span>
+      </a>
+      <div class="controls">
+        <button class="btn" id="toggleTransBtn" title="隐藏中文翻译用于英韩自测">自测：隐藏译文</button>
+        <button class="btn" id="toggleThemeBtn">深夜护眼</button>
+        <a class="btn" href="../每日奇谈-总目录.html">返回总目录</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <div class="meta-row">
+        <span class="tag">地球史 · 深海与极端地质</span>
+        <span>2026-12-02</span>
+        <span>·</span>
+        <span>约 8 分钟阅读（含英韩双语精读）</span>
+      </div>
+
+      <h1>太平洋4000米漆黑海底的“天然电池”：他以为仪器坏了整整10年，却挖出改写生命起源的“暗氧”悬案</h1>
+      <p class="subtitle">没有一丝阳光的深海禁区，氧气浓度为何在 48 小时内凭空飙升三倍？一场横跨深海生态、电化学激辩与外星生命想象的真实顶刊悬案。</p>
+
+      <div class="toc-pills">
+        <a href="#act1">第一幕 · 漆黑禁区氧气暴涨</a>
+        <a href="#act2">第二幕 · 会发电的“黑土豆”</a>
+        <a href="#act3">第三幕 · 热力学围剿与反转</a>
+        <a href="#epilogue">尾声 · 宇宙的黑暗呼吸</a>
+        <a href="#english">English Studio</a>
+        <a href="#korean">한국어 데일리 표현</a>
+      </div>
+
+      <p class="lead">如果有一天，你把一台价值连城的精密仪器沉到 <strong>4,000 米深的漆黑海底</strong>，结果传回来的数据告诉你：“<strong>这儿没有一点阳光，但氧气正在凭空暴涨</strong>”——你的第一反应会是什么？</p>
+
+      <p>大概率只有一个念头：<strong>这破仪器坏了。</strong></p>
+
+      <p>苏格兰海洋科学协会（SAMS）的深海生态学家 <strong>安德鲁·斯威特曼（Andrew Sweetman）</strong> 教授，当年就是这么想的。而且他不仅这么想了一次，而是坚信“仪器坏了”整整 <strong>将近十年</strong>。从 2013 年开始，他一遍又一遍把深海氧传感器寄回原厂维修、校准、换新，甚至好几次气得想直接把设备扔进垃圾桶。</p>
+
+      <p>直到后来，他换了一套跟电子传感器八竿子打不着的百年老牌化学滴定法，再测了一遍——屏幕和滴定管给出的答案，几乎一模一样。<strong>海底的氧气，真的在黑暗里自己冒出来了。</strong></p>
+
+      <h2 id="act1">第一幕 · 伸手不见五指的“生命禁区”，氧气浓度暴涨三倍</h2>
+
+      <p>先把镜头拉到太平洋深处。在夏威夷与墨西哥之间，有一片广袤得惊人的深海平原，叫 <strong>克拉里昂-克利珀顿区（Clarion-Clipperton Zone，简称 CCZ）</strong>。这里的水深大约 <strong>4,000 米</strong>——换算一下，相当于把十座埃菲尔铁塔叠起来沉在水下。</p>
+
+      <p>在这个深度，太阳光早在水下 1,000 米左右就被海水吞噬得一干二净。这里常年是绝对的漆黑、接近冰点的低温，以及高达约 400 个大气压的恐怖水压。</p>
+
+      <p>按照人类写进每一本中学和大学教科书里的铁律：<strong>地球上的氧气，归根结底来自光合作用</strong>——植物、海藻、蓝细菌吸收阳光，把水和二氧化碳转化成氧气。既然 4,000 米海底连一粒光子都照不进去，这里理应只有“消耗氧气”的深海生物呼吸作用，绝不可能凭空生产氧气。</p>
+
+      <p>2013 年，斯威特曼团队把密封的深海着陆器培养舱（benthic lander chambers）放到了这片海底，就像往海床上扣了一口精密的“玻璃罩”，准备测量舱内深海生物消耗氧气的速度。按照常理，48 小时后，罩子里的氧气浓度应该稳步下降。</p>
+
+      <div class="data-card">
+        <div class="data-card-title">【确凿实测记录 · CCZ 深海培养舱异常】</div>
+        <div class="data-grid">
+          <div class="stat-box">
+            <div class="stat-num">~4,000 m</div>
+            <div class="stat-label">太平洋 CCZ 海域实测水深（零阳光）</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">48 小时</div>
+            <div class="stat-label">海底密封培养舱观测周期</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">&gt; 3 倍</div>
+            <div class="stat-label">氧气浓度最高飙升至背景水平以上</div>
+          </div>
+        </div>
+      </div>
+
+      <p>你想想那个画面：你明明在算一群人关在密闭房间里喘气会消耗多少空气，结果两天后一开门，屋里的氧气浓得像开了制氧机。</p>
+
+      <p>斯威特曼当时的反应极其符合一名严谨科学家的本能——<strong>肯定是光学氧传感器（optode）在高压深海下漂移失灵了</strong>。于是他把这批数据压了下来，把设备寄回厂家重修重校。过几年再去同一个海域，沉下去，收上来——<strong>氧气又在暴涨！</strong></p>
+
+      <p>就这样反反复复折腾了近十年。直到后来，团队决定彻底抛弃电子传感器的单点依赖，改用海洋学界最经典、也最难作假的化学测量法——<strong>温克勒滴定法（Winkler titration）</strong>，直接取水样做化学滴定交叉验证。</p>
+
+      <p>结果出来那一刻，斯威特曼彻底坐不住了。仪器没坏。过去整整十年，被他当成“故障噪点”随手扔掉的那些曲线，记录的很可能是一个<strong>此前人类从未设想过的自然现象</strong>。</p>
+
+      <h2 id="act2">第二幕 · 常规解释全线撞墙：海底铺满的“黑土豆”居然带电？</h2>
+
+      <p>等等，如果你以为故事只是“海底发现了一种奇怪的新细菌”，那可就小看这次反转了。</p>
+
+      <p>团队首先排查的当然是生物因素。会不会是某种未知的深海微生物，在不靠阳光的情况下通过化学反应释放了氧气？他们在实验室模拟环境里加入了氯化汞等毒剂，把培养舱里的微生物活动几乎全部“杀光”——<strong>氧气，照样在产生。</strong></p>
+
+      <p>这就排除了纯生物代谢的解释。那在这片死寂漆黑的泥巴地上，还有什么东西能凭空把氧气变出来？斯威特曼把目光锁定在了铺满 CCZ 海底的那些黑乎乎、大小像土豆一样的石头——<strong>多金属结核（polymetallic nodules）</strong>。</p>
+
+      <p>这些“黑土豆”可不是普通石头。它们在海底历经数百万年，一层一层沉淀聚集了极高浓度的 <strong>锰、镍、钴、铜、锂</strong> 等金属元素。说句大白话，它们简直就是<strong>天然的电动车电池原料矿</strong>，正因如此，全球深海采矿公司早已对这片海域垂涎欲滴。</p>
+
+      <p>斯威特曼心头突然闪过一个疯狂到像科幻片一样的念头：<strong>既然它们富含制造电池的金属……那这些石头本身，会不会就是一块块天然的“电池”？</strong></p>
+
+      <p>他立刻联系了美国西北大学（Northwestern University）的电化学家 <strong>弗朗茨·盖革（Franz Geiger）</strong>。起初听起来简直天方夜谭，但盖革团队真把捞上来的多金属结核放进实验室，拿微电极贴在石头表面一测——实验室里瞬间安静了。</p>
+
+      <div class="data-card">
+        <div class="data-card-title">【实验室电位实测 · “地质电池”假说核心数据】</div>
+        <div class="data-grid">
+          <div class="stat-box">
+            <div class="stat-num">0.95 V</div>
+            <div class="stat-label">单个多金属结核表面测得的最高电压</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">1.23–1.5 V</div>
+            <div class="stat-label">电解海水拆出氧气所需的电压门槛</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2024.07</div>
+            <div class="stat-label">登上顶级期刊《自然·地球科学》</div>
+          </div>
+        </div>
+      </div>
+
+      <p>一节普通 5 号干电池的电压是 1.5 伏特，而一块从 4,000 米深海捞上来的天然石头，表面自己就带着接近三分之二节电池的电压！单个“黑土豆”最高测到 0.95 伏特，确实差一点点。<strong>但如果海底成千上万个多金属结核挨在一起、彼此接触呢？</strong></p>
+
+      <p>盖革与斯威特曼团队提出了一个极具颠覆性的假说——<strong>“地质电池”（Geobattery）</strong>：就像把手电筒里的两节电池串联起来电压就会翻倍一样，当这些富含锰钴镍的结核在海底簇拥成群时，局部电压可能跨越海水电解门槛，<strong>无需一丁点阳光，直接把周围冰冷的海水电解，释放出氧气。</strong></p>
+
+      <p>团队给这种在绝对黑暗中诞生的氧气，起了一个宛如科幻史诗般的名字：<strong>暗氧（Dark Oxygen）</strong>。2024 年 7 月，论文正式登上《自然·地球科学》（<em>Nature Geoscience</em>），瞬间引爆全球科学界与舆论场。</p>
+
+      <h2 id="act3">第三幕 · 真正精彩的反转：热力学围剿与一场还在进行的“世纪悬案”</h2>
+
+      <p>如果这是一篇只顾着制造爽感的营销号文章，故事讲到“海底石头是天然电池，改写地球生命起源”就该响起震撼 BGM 结束了。<strong>但真正硬核、有依有据的科学故事，高潮往往在论文发表之后才刚刚开始。</strong></p>
+
+      <p>论文上线后不久，两股截然不同的风暴同时席卷而来。第一股来自商业与环保界：CCZ 海域正是国际深海采矿争夺最激烈的“聚宝盆”，曾资助前期部分调查的采矿公司 The Metals Company 迅速质疑论文缺陷，而环保组织则把“暗氧”视为叫停深海采矿的王牌证据。</p>
+
+      <p>更精彩的，是紧随其后的第二股风暴——<strong>来自全球多位与采矿毫无利益瓜葛的独立海洋学家与电化学家的硬核“围剿”</strong>。2024 年底至 2025 年，包括 Anders Tengberg、Per Hall、Mikhail Kononets 与电化学家 Angel Cuesta 等重量级学者先后递交正式反驳文章，直接甩出三记“重拳”：</p>
+
+      <div class="data-card">
+        <div class="data-card-title">【学界激辩 · 质疑派的三大核心拷问】</div>
+        <ul>
+          <li><strong>热力学账算不过来</strong>：单个结核最高 ~0.95 V 仍低于海水持续电解所需门槛（≥1.23 V，计入氯离子与过电位往往更高）；更致命的是，电解水必然同步产生等量比例的<strong>氢气（H₂）</strong>，但原论文完全未测到氢气。</li>
+          <li><strong>与数十年全球基线相撞</strong>：过去几十年全球深海着陆器监测几乎一致表明，深海海底是纯耗氧的“氧汇（oxygen sink）”，从未观察到大规模净产氧。</li>
+          <li><strong>着陆器实验误差嫌疑</strong>：质疑派重新核查原始数据后指出，培养舱下沉时的通风不畅、初始氧浓度波动或气泡滞留可能造成了假阳性，且部分无结核沉积物对照数据也出现类似趋势。</li>
+        </ul>
+      </div>
+
+      <p>面对铺天盖地的质疑，斯威特曼并未退缩。他公开回应团队握有足以反驳的额外数据，并正筹备新一轮深海机器人科考，重返 4,000 米海底专门架设<strong>氢气传感器</strong>和原位电化学监测仪，试图用无懈可击的现场证据为这场世纪悬案一锤定音。</p>
+
+      <p>你看，这才是真实科学最迷人的地方：<strong>它不是一锤定音的神话，而是一场正在我们眼前实时上演的侦探大戏。</strong></p>
+
+      <h2 id="epilogue">尾声 · 为什么我们如此在意 4,000 米海底的那一点氧气？</h2>
+
+      <div class="callout-end">
+        <p style="margin-bottom:10px;">说到这里，我们可以稍微开个建立在天体生物学基础上的脑洞：太阳系里最可能藏着巨大液态海洋的地方——木星的<strong>木卫二（Europa）</strong>与土星的<strong>土卫二（Enceladus）</strong>——全都被厚厚的冰壳锁死，冰下是终年不见一丝阳光的漆黑深渊。</p>
+        <p style="margin-bottom:0;">如果“暗氧”哪怕只有一部分机制被证实，它不仅可能改写地球早期生命的起源时间表，更意味着宇宙中无需阳光的冰下海洋，或许也能静悄悄地“呼吸”。而即便最终被证伪为持续十年的隐蔽误差，它同样在提醒我们：<strong>人类对脚下覆盖地球 70% 面积的深海，了解得甚至还不如月球背面多。</strong></p>
+      </div>
+
+      <section class="sources">
+        <strong>考证与延伸来源</strong>
+        <ol>
+          <li>Sweetman, A. K., Geiger, F., Marlow, J. J., et al. (2024). <em>Evidence of dark oxygen production at the abyssal seafloor.</em> <strong>Nature Geoscience</strong>, 17, 737–739.</li>
+          <li>Tengberg, A., Hall, P., Kononets, M., et al. (2024–2025). 针对深海着陆器培养舱方法与数据一致性的正式反驳预印本（EarthArXiv / ResearchGate）。</li>
+          <li>Cuesta, A., Jaspars, M., et al. (2025). 从电化学与热力学视角对“多金属结核地质电池”假说的公开学术质疑与专题讨论（Live Science / geo365.no）。</li>
+          <li>Scottish Association for Marine Science (SAMS) &amp; Northwestern University (2024). CCZ 区域多金属结核电位实测（最高 0.95 V）及后续科考通报。</li>
+        </ol>
+      </section>
+
+      <!-- English Studio -->
+      <section class="lang-section lang-en" id="english">
+        <div class="lang-header">
+          <h2>🎧 English Studio · 英文精粹与高频词块</h2>
+          <button class="quiz-btn" onclick="toggleTranslations()">一键隐藏/显示中文</button>
+        </div>
+
+        <div class="en-story">
+          <h4>The Pitch-Black Battery at the Bottom of the Pacific</h4>
+          <p>For nearly a decade, marine ecologist Andrew Sweetman kept throwing away his own data. Starting in 2013, his sensors at the bottom of the Pacific—4,000 meters down in pitch-black darkness—were reporting something that defied every biology textbook: oxygen levels weren't dropping; they were rising.</p>
+          <p>Naturally, Sweetman wrote it off as a glitch. He sent the equipment back to the manufacturer time and again, convinced the sensors were broken. It wasn't until his team double-checked the water with a completely different chemical test that the truth sank in: the readings were real.</p>
+          <p>In July 2024, Sweetman and chemist Franz Geiger published a bombshell paper in <em>Nature Geoscience</em>. They suggested that potato-sized metallic rocks littering the seafloor—polymetallic nodules—can generate up to 0.95 volts on their surfaces, potentially acting like natural "geobatteries" that split seawater into oxygen without a single ray of sunlight.</p>
+          <p style="margin-bottom:0;">The claim immediately sparked a fierce debate. Independent electrochemists argued the hypothesis doesn't hold up under scrutiny, pointing out that no hydrogen was detected and the voltage falls short of what thermodynamics demands. Whether "dark oxygen" rewrites the origin of life or turns out to be a subtle measurement artifact, one thing is clear: the deep ocean still keeps secrets we haven't even begun to crack.</p>
+        </div>
+
+        <p class="translation"><strong>中文大意参考：</strong>近十年来，海洋生态学家安德鲁·斯威特曼一直在把自己的数据当废品扔掉。2013 年起，他在太平洋 4,000 米漆黑海底的传感器不断传回违背生物教科书的读数：氧气不降反升。他起初当成仪器故障反复返厂，直到换用化学检测法二次核验，才意识到读数是真的。2024 年 7 月，他与化学家弗朗茨·盖革在《自然·地球科学》发表重磅论文，提出海底多金属结核表面可达 0.95 伏，或许像天然“地质电池”在无光下电解海水产生“暗氧”。该论断随即引发激辩，独立电化学家质疑其未测到氢气且电压未达热力学门槛。无论最终改写生命起源还是被证伪为测量误差，深海仍藏着人类尚未解开的秘密。</p>
+
+        <h3>今日高频地道表达（7 组 · 职场与日常通用）</h3>
+        <div class="expr-list">
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">write (sth) off as a glitch</span>
+              <span class="expr-pos">短语</span>
+              <span class="translation">把某事当成小故障一笔勾销</span>
+            </div>
+            <div class="expr-ex">At first, we wrote the sudden drop in traffic off as a glitch, until it happened three days in a row.</div>
+            <div class="translation">起初我们以为流量骤降只是个小故障，直到它连着发生三天。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">defy conventional wisdom</span>
+              <span class="expr-pos">动词搭配</span>
+              <span class="translation">违背常识 / 颠覆主流认知</span>
+            </div>
+            <div class="expr-ex">The startup's simple strategy defied conventional wisdom and doubled its revenue in six months.</div>
+            <div class="translation">这家初创公司的极简策略打破了常规认知，半年内让营收翻倍。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">sink in</span>
+              <span class="expr-pos">短语动词</span>
+              <span class="translation">（震惊或重要事实）慢慢被消化、反应过来</span>
+            </div>
+            <div class="expr-ex">It took a few minutes for the news to really sink in.</div>
+            <div class="translation">过了好几分钟，大家才真正反应过来这个消息。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">double-check</span>
+              <span class="expr-pos">动词</span>
+              <span class="translation">二次核实、再三确认</span>
+            </div>
+            <div class="expr-ex">Always double-check the numbers before sending out the final report.</div>
+            <div class="translation">发终版报告前，务必把数字再核对一遍。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">spark a fierce debate</span>
+              <span class="expr-pos">动词搭配</span>
+              <span class="translation">引发激烈争论</span>
+            </div>
+            <div class="expr-ex">The new remote-work policy immediately sparked a fierce debate across the company.</div>
+            <div class="translation">新的远程办公政策立刻在全公司引发了激烈争论。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">hold up under scrutiny</span>
+              <span class="expr-pos">高频地道表达</span>
+              <span class="translation">经得起严格审查/推敲</span>
+            </div>
+            <div class="expr-ex">His explanation sounded convincing at first, but it didn't hold up under scrutiny.</div>
+            <div class="translation">他的解释乍一听很有说服力，但根本经不起细究。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">fall short of (sth)</span>
+              <span class="expr-pos">短语动词</span>
+              <span class="translation">达不到（预期、标准或门槛）</span>
+            </div>
+            <div class="expr-ex">The actual voltage fell short of the threshold required for electrolysis.</div>
+            <div class="translation">实测电压没达到电解所需的门槛。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Korean Daily Expressions -->
+      <section class="lang-section lang-kr" id="korean">
+        <div class="lang-header">
+          <h2>🇰🇷 한국어 데일리 표현 · 韩文日常高频词句摘录</h2>
+          <button class="quiz-btn" onclick="toggleTranslations()">自测模式切换</button>
+        </div>
+        <p style="font-size:14.5px; color:var(--muted); margin-top:0;">不求啃全篇，每天攒下 <strong>6 个高频词 + 4 句张口即用的生活口语</strong>，看剧、聊天、讲反转故事都能无缝用上。</p>
+
+        <table class="kr-table">
+          <thead>
+            <tr>
+              <th>韩文</th>
+              <th>拼读参考</th>
+              <th>中文释义</th>
+              <th>日常场景感</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kr-word">설마</td>
+              <td class="kr-pron">seol-ma</td>
+              <td class="translation">不会吧、难道</td>
+              <td class="translation">听到离谱消息时脱口而出</td>
+            </tr>
+            <tr>
+              <td class="kr-word">알고 보니</td>
+              <td class="kr-pron">al-go bo-ni</td>
+              <td class="translation">原来、一查才知道</td>
+              <td class="translation">讲故事大反转时的灵魂过渡词</td>
+            </tr>
+            <tr>
+              <td class="kr-word">믿기지 않다</td>
+              <td class="kr-pron">mit-gi-ji an-ta</td>
+              <td class="translation">难以置信、不敢相信</td>
+              <td class="translation">比单纯说“惊讶”更地道</td>
+            </tr>
+            <tr>
+              <td class="kr-word">말도 안 되다</td>
+              <td class="kr-pron">mal-do an doe-da</td>
+              <td class="translation">太离谱了、不像话</td>
+              <td class="translation">韩剧每集必出，惊叹吐槽通用</td>
+            </tr>
+            <tr>
+              <td class="kr-word">결국</td>
+              <td class="kr-pron">gyeol-guk</td>
+              <td class="translation">最终、归根结底</td>
+              <td class="translation">总结事件走向的万能词</td>
+            </tr>
+            <tr>
+              <td class="kr-word">뒤집히다</td>
+              <td class="kr-pron">dwi-ji-pi-da</td>
+              <td class="translation">被颠覆、翻天覆地</td>
+              <td class="translation">常识被打破、局面反转时用</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>今日高频生活口语（4 句 · 自然敬语）</h3>
+
+        <div class="kr-card">
+          <div class="kr-sent">1. 설마 기계가 고장 난 줄 알았어요.</div>
+          <div class="kr-pron">seol-ma gi-gye-ga go-jang nan jul a-ra-sseo-yo.</div>
+          <div class="translation">中文：我还以为难道是机器坏了呢。</div>
+          <div class="kr-tip">💡 小贴士：<code>-(으)ㄴ/는 줄 알다</code> 是韩语日常超级高频句型，表示“我原以为……”，几乎天天都能用上。</div>
+        </div>
+
+        <div class="kr-card">
+          <div class="kr-sent">2. 알고 보니 전혀 다른 이유였어요.</div>
+          <div class="kr-pron">al-go bo-ni jeon-hyeo da-reun i-yu-yeo-sseo-yo.</div>
+          <div class="translation">中文：原来完全是另一个原因。</div>
+          <div class="kr-tip">💡 小贴士：聊八卦、讲反转或复盘问题时，用 <code>알고 보니...</code> 开头瞬间有地道聊天感。</div>
+        </div>
+
+        <div class="kr-card">
+          <div class="kr-sent">3. 진짜 말도 안 돼요! 아직도 믿기지 않아요.</div>
+          <div class="kr-pron">jin-jja mal-do an dwae-yo! a-jik-do mit-gi-ji a-na-yo.</div>
+          <div class="translation">中文：真的太离谱了！我现在还是不敢相信。</div>
+          <div class="kr-tip">💡 小贴士：<code>말도 안 돼요</code> 既能表达“简直不敢相信的震撼”，也能表达“太不合理了”。</div>
+        </div>
+
+        <div class="kr-card">
+          <div class="kr-sent">4. 결국 다시 확인해 봐야 알겠네요.</div>
+          <div class="kr-pron">gyeol-guk da-si hwa-gin-hae bwa-ya al-gen-ne-yo.</div>
+          <div class="translation">中文：看来最终还得再确认一下才能知道呢。</div>
+          <div class="kr-tip">💡 小贴士：<code>-아/어 봐야 알다</code> 表示“得试试/查查才知道”，句尾 <code>-네요</code> 让语气自然柔和。</div>
+        </div>
+      </section>
+
+      <div class="footer-nav">
+        <span>《每日奇谈》· 每日 19:00 准时更新</span>
+        <a class="btn" href="../每日奇谈-总目录.html">← 返回总目录书架</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('toggleThemeBtn');
+    const transBtn = document.getElementById('toggleTransBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    if (localStorage.getItem('daily_qitan_theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '暖纸浅色';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '暖纸浅色' : '深夜护眼';
+      localStorage.setItem('daily_qitan_theme', isDark ? 'dark' : 'light');
+    });
+
+    function toggleTranslations() {
+      const hidden = document.body.classList.toggle('hide-trans');
+      transBtn.textContent = hidden ? '自测：显示译文' : '自测：隐藏译文';
+    }
+    transBtn.addEventListener('click', toggleTranslations);
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + '%';
+    });
+  </script>
+</body>
+</html>

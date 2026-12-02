@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日奇谈 · 私人奇闻与英韩精读书架</title>
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --paper: #fffdf9;
+      --text: #22201d;
+      --muted: #6c655c;
+      --border: #e7dfd2;
+      --accent: #b8532a;
+      --accent-soft: #f7eae3;
+      --shadow: 0 10px 30px rgba(34, 32, 29, 0.06);
+    }
+    body.dark {
+      --bg: #11141a;
+      --paper: #191e27;
+      --text: #e6e2da;
+      --muted: #9da4b2;
+      --border: #2a3140;
+      --accent: #e08358;
+      --accent-soft: #2b211d;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei UI", -apple-system, sans-serif;
+      line-height: 1.75;
+      transition: background 0.25s, color 0.25s;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    h1 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 32px;
+      margin: 0 0 8px;
+      letter-spacing: 0.04em;
+    }
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cards {
+      display: grid;
+      gap: 18px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .issue-pill {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .cat-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .card h2 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 21px;
+      margin: 0 0 10px;
+      line-height: 1.42;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .lang-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .lang-chip {
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>每日奇谈</h1>
+        <p class="desc">每天 19:00 更新一期 · 冷门奇闻 × 顶刊实证 × TED认知升级与微行动 × 英韩高频精读</p>
+      </div>
+      <button class="btn" id="themeBtn">深夜护眼</button>
+    </header>
+
+    <section class="cards">
+      <!-- NEW_ISSUE_ANCHOR -->
+      <a class="card" href="articles/2026-12-02_第002期_人类大脑的减法盲区与拆掉红绿灯的小镇.html">
+        <div class="card-meta">
+          <span class="issue-pill">第 002 期</span>
+          <span class="cat-pill">行为科学 · 决策盲区</span>
+          <span class="cat-pill" style="background:#eef7f2;color:#1d6f4e;">TED 认知模型：减法优先透镜</span>
+          <span>2026-12-02</span>
+        </div>
+        <h2>人类大脑的“减法盲区”：从 3 岁小孩的乐高到拆光红绿灯的荷兰小镇，一项《Nature》研究如何改写你做决定的方式</h2>
+        <p>为什么明明“免费拆掉一块”更稳固，近六成人却宁可倒贴钱往上加积木？结合《Nature》实证与荷兰拆光红绿灯反而更安全的奇闻，带你建立【减法优先透镜】与 3 个明天就能用的微改变动作。</p>
+        <div class="lang-preview">
+          <span class="lang-chip">EN: default to · cognitive load · strip away</span>
+          <span class="lang-chip">KR: 빼다 · 습관적으로 · 오히려 · 비우다</span>
+        </div>
+      </a>
+      <a class="card" href="articles/2026-12-02_第001期_太平洋4000米漆黑海底的天然电池.html">
+        <div class="card-meta">
+          <span class="issue-pill">第 001 期</span>
+          <span class="cat-pill">地球史 · 深海与极端地质</span>
+          <span>2026-12-02</span>
+        </div>
+        <h2>太平洋4000米漆黑海底的“天然电池”：他以为仪器坏了整整10年，却挖出改写生命起源的“暗氧”悬案</h2>
+        <p>没有一丝阳光的 4,000 米海底，氧气浓度竟在 48 小时内飙升三倍以上。一块块“黑土豆”测出 0.95V 电压，论文登上《自然·地球科学》后却遭电化学家热力学围剿——一场正在实时上演的深海侦探大戏。</p>
+        <div class="lang-preview">
+          <span class="lang-chip">EN: write off as a glitch · hold up under scrutiny</span>
+          <span class="lang-chip">KR: 설마 · 알고 보니 · 말도 안 되다 · 결국</span>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      《每日奇谈》本地离线电子书架 · 所有文章同时保留 Markdown（.md）与网页版（.html）
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('themeBtn');
+    if (localStorage.getItem('daily_qitan_theme') === 'dark') {
+      document.body.classList.add('dark');
+      btn.textContent = '暖纸浅色';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      btn.textContent = isDark ? '暖纸浅色' : '深夜护眼';
+      localStorage.setItem('daily_qitan_theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

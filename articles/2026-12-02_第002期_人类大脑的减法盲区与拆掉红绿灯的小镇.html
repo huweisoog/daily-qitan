@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第002期 · 人类大脑的“减法盲区”与拆光红绿灯的小镇 | 每日奇谈</title>
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --paper: #fffdf9;
+      --text: #22201d;
+      --muted: #6c655c;
+      --border: #e7dfd2;
+      --accent: #b8532a;
+      --accent-soft: #f7eae3;
+      --ted-bg: #eef7f2;
+      --ted-border: #c5e2d2;
+      --ted-accent: #1d6f4e;
+      --action-bg: #fdf6e7;
+      --action-border: #ebd7aa;
+      --action-accent: #9a6210;
+      --en-bg: #f1f6fb;
+      --en-border: #cfe0f2;
+      --en-accent: #225c96;
+      --kr-bg: #f7f3fb;
+      --kr-border: #dfd1ef;
+      --kr-accent: #6c3fa0;
+      --quote-bg: #f4efe6;
+      --shadow: 0 10px 34px rgba(34, 32, 29, 0.06);
+    }
+    body.dark {
+      --bg: #11141a;
+      --paper: #191e27;
+      --text: #e6e2da;
+      --muted: #9da4b2;
+      --border: #2a3140;
+      --accent: #e08358;
+      --accent-soft: #2b211d;
+      --ted-bg: #15251f;
+      --ted-border: #244739;
+      --ted-accent: #63c79b;
+      --action-bg: #262115;
+      --action-border: #4b3d20;
+      --action-accent: #eab456;
+      --en-bg: #162230;
+      --en-border: #263d57;
+      --en-accent: #6cb0f5;
+      --kr-bg: #20192b;
+      --kr-border: #3a2b52;
+      --kr-accent: #b892ec;
+      --quote-bg: #212734;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.88;
+      font-size: 16.5px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ted-accent));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 14px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 700;
+    }
+    .brand-badge {
+      background: var(--accent); color: #fff; font-size: 12px;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .brand-v3 {
+      background: var(--ted-accent); color: #fff; font-size: 11px;
+      padding: 2px 7px; border-radius: 999px; font-weight: 600;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--paper); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      text-decoration: none; transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .container { max-width: 820px; margin: 28px auto 64px; padding: 0 18px; }
+    article {
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 18px; box-shadow: var(--shadow);
+      padding: 44px 48px 52px;
+    }
+    @media (max-width: 680px) { article { padding: 26px 20px 36px; border-radius: 14px; } }
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+      margin-bottom: 18px; font-size: 13px; color: var(--muted);
+    }
+    .tag {
+      background: var(--accent-soft); color: var(--accent);
+      padding: 3px 10px; border-radius: 999px; font-weight: 600;
+    }
+    .tag-ted {
+      background: var(--ted-bg); color: var(--ted-accent);
+      border: 1px solid var(--ted-border);
+      padding: 2px 10px; border-radius: 999px; font-weight: 600;
+    }
+    h1 {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      font-size: clamp(23px, 3.9vw, 32px); line-height: 1.38; margin: 0 0 14px;
+    }
+    .subtitle {
+      font-size: 16px; color: var(--muted); margin: 0 0 26px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .toc-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+    .toc-pills a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .toc-pills a:hover { color: var(--accent); border-color: var(--accent); }
+    h2 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 22px; margin: 38px 0 16px; padding-left: 12px;
+      border-left: 4px solid var(--accent); line-height: 1.4;
+    }
+    h3 { font-size: 17px; margin: 22px 0 10px; }
+    p { margin: 0 0 16px; text-align: justify; }
+    .lead { font-size: 17.5px; line-height: 1.92; }
+    .data-card {
+      background: var(--quote-bg); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 12px;
+      padding: 18px 22px; margin: 24px 0;
+    }
+    .data-card-title {
+      font-size: 14px; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.04em; margin-bottom: 10px;
+    }
+    .data-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .stat-num { font-size: 21px; font-weight: 800; color: var(--accent); line-height: 1.25; }
+    .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .note-box {
+      font-size: 14px; color: var(--muted); background: var(--quote-bg);
+      padding: 12px 16px; border-radius: 10px; margin: 18px 0;
+    }
+    /* TED Cognitive Upgrade Box */
+    .ted-section {
+      background: var(--ted-bg); border: 1px solid var(--ted-border);
+      border-radius: 16px; padding: 26px 28px; margin: 34px 0;
+    }
+    .ted-section h2 {
+      margin-top: 0; border-left-color: var(--ted-accent); color: var(--ted-accent);
+    }
+    .model-banner {
+      background: var(--paper); border: 1px solid var(--ted-border);
+      border-left: 4px solid var(--ted-accent); border-radius: 12px;
+      padding: 16px 20px; margin: 16px 0 20px;
+    }
+    .model-name { font-size: 16px; font-weight: 800; color: var(--ted-accent); margin-bottom: 6px; }
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;
+    }
+    @media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-col {
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; font-size: 14.5px;
+    }
+    .compare-col.after { border-color: var(--ted-accent); }
+    .compare-head { font-weight: 800; margin-bottom: 10px; font-size: 14px; }
+    .compare-col.before .compare-head { color: var(--muted); }
+    .compare-col.after .compare-head { color: var(--ted-accent); }
+    .compare-col ul { margin: 0; padding-left: 18px; }
+    .compare-col li { margin-bottom: 8px; }
+
+    /* Action Shift Box */
+    .action-section {
+      background: var(--action-bg); border: 1px solid var(--action-border);
+      border-radius: 16px; padding: 26px 28px; margin: 30px 0;
+    }
+    .action-section h2 {
+      margin-top: 0; border-left-color: var(--action-accent); color: var(--action-accent);
+    }
+    .action-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--paper); border: 1px solid var(--action-border);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .action-item input[type="checkbox"] {
+      margin-top: 5px; width: 18px; height: 18px; accent-color: var(--action-accent); cursor: pointer;
+    }
+    .action-item.done { opacity: 0.62; }
+    .action-item.done .action-title { text-decoration: line-through; }
+    .action-title { font-weight: 700; color: var(--action-accent); margin-bottom: 4px; }
+    .action-desc { font-size: 14.5px; color: var(--text); }
+    .reflect-box {
+      margin-top: 16px; padding: 15px 18px; border-radius: 12px;
+      background: color-mix(in srgb, var(--action-accent) 10%, var(--paper));
+      font-size: 15px;
+    }
+
+    .sources {
+      background: var(--quote-bg); border-radius: 12px; padding: 18px 22px;
+      font-size: 14px; color: var(--muted); margin-top: 28px;
+    }
+    .sources ol { margin: 8px 0 0; padding-left: 20px; }
+    .sources li { margin-bottom: 8px; }
+
+    .lang-section {
+      margin-top: 36px; border-radius: 16px; padding: 26px 28px; border: 1px solid var(--border);
+    }
+    .lang-en { background: var(--en-bg); border-color: var(--en-border); }
+    .lang-en h2 { border-left-color: var(--en-accent); color: var(--en-accent); margin-top: 0; }
+    .lang-kr { background: var(--kr-bg); border-color: var(--kr-border); }
+    .lang-kr h2 { border-left-color: var(--kr-accent); color: var(--kr-accent); margin-top: 0; }
+    .lang-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    .lang-header h2 { margin-bottom: 0; }
+    .quiz-btn {
+      border: 1px solid currentColor; background: transparent; color: inherit;
+      font-size: 12.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer; font-weight: 600;
+    }
+    .en-story {
+      background: var(--paper); border: 1px solid var(--en-border); border-radius: 12px;
+      padding: 20px 22px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px; line-height: 1.8; margin-bottom: 18px;
+    }
+    .en-story h4 { margin: 0 0 10px; font-size: 17px; color: var(--en-accent); }
+    .translation { color: var(--muted); font-size: 14.5px; transition: filter 0.2s, opacity 0.2s; }
+    body.hide-trans .translation { filter: blur(6px); opacity: 0.35; user-select: none; cursor: pointer; }
+    body.hide-trans .translation:hover { filter: none; opacity: 1; }
+    .expr-list { display: grid; gap: 12px; margin-top: 14px; }
+    .expr-item {
+      background: var(--paper); border: 1px solid var(--en-border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .expr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .expr-term { font-weight: 700; color: var(--en-accent); font-size: 16px; }
+    .expr-pos {
+      font-size: 12px; color: var(--muted); border: 1px solid var(--border);
+      padding: 1px 7px; border-radius: 999px;
+    }
+    .expr-ex { font-size: 14.5px; margin: 4px 0 2px; font-family: Georgia, serif; }
+    .kr-table {
+      width: 100%; border-collapse: collapse; background: var(--paper);
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--kr-border);
+      margin-bottom: 20px; font-size: 14.5px;
+    }
+    .kr-table th, .kr-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    .kr-table th { background: color-mix(in srgb, var(--kr-accent) 10%, var(--paper)); color: var(--kr-accent); font-weight: 700; }
+    .kr-word { font-size: 16px; font-weight: 700; color: var(--kr-accent); }
+    .kr-pron { font-family: Consolas, monospace; font-size: 13px; color: var(--muted); }
+    .kr-card {
+      background: var(--paper); border: 1px solid var(--kr-border);
+      border-radius: 12px; padding: 15px 18px; margin-bottom: 12px;
+    }
+    .kr-sent { font-size: 17px; font-weight: 700; color: var(--kr-accent); margin-bottom: 4px; }
+    .kr-tip {
+      font-size: 13.5px; color: var(--muted); margin-top: 6px;
+      padding-top: 6px; border-top: 1px dashed var(--border);
+    }
+    .footer-nav {
+      margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../每日奇谈-总目录.html">
+        <span>每日奇谈</span>
+        <span class="brand-badge">第 002 期</span>
+        <span class="brand-v3">TED 认知升级版</span>
+      </a>
+      <div class="controls">
+        <button class="btn" id="toggleTransBtn">自测：隐藏译文</button>
+        <button class="btn" id="toggleThemeBtn">深夜护眼</button>
+        <a class="btn" href="../每日奇谈-总目录.html">返回总目录</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <div class="meta-row">
+        <span class="tag">行为科学 · 决策盲区</span>
+        <span class="tag-ted">认知模型：减法优先透镜</span>
+        <span>2026-12-02</span>
+        <span>·</span>
+        <span>约 9 分钟阅读</span>
+      </div>
+
+      <h1>人类大脑的“减法盲区”：从 3 岁小孩的乐高到拆光红绿灯的荷兰小镇，一项《Nature》研究如何改写你做决定的方式</h1>
+      <p class="subtitle">为什么明明“拿掉一样东西”更省钱、更快、更优雅，大脑却本能地疯狂做加法？读完这篇，明天早上你的待办清单与工作习惯就会开始改变。</p>
+
+      <div class="toc-pills">
+        <a href="#act1">第一幕 · Nature 惊人实验</a>
+        <a href="#act2">第二幕 · 拆光红绿灯的小镇</a>
+        <a href="#ted">TED 时刻 · 认知对照</a>
+        <a href="#action">24小时微改变行动卡</a>
+        <a href="#english">English Studio</a>
+        <a href="#korean">한국어 데일리 표현</a>
+      </div>
+
+      <p class="lead">有一天，美国弗吉尼亚大学的工程学教授 <strong>莱迪·克洛茨（Leidy Klotz）</strong> 和他 3 岁的儿子在客厅搭乐高桥。桥搭到一半，左右两边的桥墩一高一低，桥面歪了。</p>
+
+      <p>克洛茨教了十几年工程设计，几乎没有犹豫，转身就去积木箱里翻找一块新乐高，准备把<strong>矮的那边垫高</strong>。结果就在他低头找积木的那两秒钟里，3 岁的儿子直接伸手——<strong>把高的那边拆掉了一块，桥瞬间平了。</strong></p>
+
+      <p>克洛茨手里的积木还没拿出来，整个人却僵在了原地：<strong>我一个受过顶级训练的工程师，为什么在解决“桥不平”时，“拿掉一块积木”这个选项，连闪都没在我脑子里闪过？</strong></p>
+
+      <p>2021 年 4 月，他和行为科学家团队在顶级期刊《自然》（<em>Nature</em>）发表了一项震动学界的研究，揭开了藏在几乎全人类大脑里的“出厂 BUG”。<strong>更重要的是：一旦你今天看清它，明天早上打开待办清单、写汇报、做决策的那一刻，你的动作就会立刻和以前不同。</strong></p>
+
+      <h2 id="act1">第一幕 · 宁可倒贴钱也不愿免费删掉一块：《Nature》实证数据</h2>
+
+      <p>克洛茨联手行为科学家 <strong>Gabrielle Adams、Benjamin Converse、Andrew Hales</strong> 设计了一系列跨领域实验。最经典的是<strong>“10 美分乐高屋顶实验”</strong>：受试者需要改造一个歪斜的乐高屋顶，让它能稳稳压住一块重砖而不压坏下面的小人，完成即可获得 <strong>1 美元奖金</strong>。</p>
+
+      <p>规则极其简单：<strong>每多加 1 块积木扣 10 美分；拿掉积木完全免费。</strong>按理说，把角落多余的那块支撑积木抽掉，屋顶直接落平，既稳固又白拿 1 美元！但实验数据却令人瞠目结舌：</p>
+
+      <div class="data-card">
+        <div class="data-card-title">【《Nature》2021 确凿实证 · Adams, Converse, Hales &amp; Klotz】</div>
+        <div class="data-grid">
+          <div class="stat-box">
+            <div class="stat-num">41%</div>
+            <div class="stat-label">无提示时，仅约四成人想到免费拆积木（近六成宁愿花钱加！）</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">61%</div>
+            <div class="stat-label">仅多给一句“也可免费移除”的提醒，减法率瞬间飙升</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">11%</div>
+            <div class="stat-label">651 条真实大学改革建议中，仅 70 条建议做减法</div>
+          </div>
+        </div>
+      </div>
+
+      <p>从电子网格、文章摘要修改，到 14 小时旅游行程优化和大学校长的 651 条真实改革建议，结论高度一致：<strong>哪怕“减掉一样东西”更省钱、更快、更优雅，人类大脑的第一反应依然是疯狂往上加。</strong></p>
+
+      <h2 id="act2">第二幕 · 拆光红绿灯的荷兰小镇：为什么“拿掉”反而拯救了系统？</h2>
+
+      <p>2000 年代初，荷兰北部小镇 <strong>德拉赫滕（Drachten）</strong> 有一个臭名昭著的路口——<strong>拉韦广场（Laweiplein）</strong>，每天吞吐约 <strong>20,000 辆机动车</strong>以及大量自行车和行人，常年堵车、事故频发。</p>
+
+      <p>换作常规部门，第一反应一定是做加法：加红绿灯、加护栏、加标牌、加标线。但荷兰传奇交通工程师 <strong>汉斯·蒙德曼（Hans Monderman）</strong> 干了一件看似疯狂的事——<strong>他把全部红绿灯、交通指示牌、斑马线、车道线乃至人行道路缘石统统拆光了！</strong></p>
+
+      <p>他称之为<strong>“共享空间（Shared Space）”</strong>。所有人都等着看连环车祸，结果数据狠狠打了常识的脸：没有了“绿灯狂冲”的机械规则，司机进入广场后产生恰到好处的警觉，主动减速并与行人、骑行者进行<strong>眼神交流（eye contact）</strong>。最终不仅严重事故大幅锐减，路口整体通行延误反而降低了！</p>
+
+      <div class="note-box">
+        <strong>严谨边界说明：</strong>Shared Space 并非万能药，它适用于城镇中心与中低速人车混行路口，不适用于高速公路。但它的启发极其锋利：<strong>把系统搞瘫痪的，常常不是规则太少，而是层层堆叠的补丁让人关掉了主动思考。</strong>
+      </div>
+
+      <p>为什么人类大脑如此偏爱加法？《Nature》论文与行为科学指出了三层真相：<strong>① 认知负荷锁死减法通道</strong>（加法是一步动作，减法却要在脑海里先“假设眼前之物消失”再重估；人越忙越累，大脑越会自动屏蔽减法）；<strong>② 远古囤积本能</strong>（资源匮乏年代多囤一份能保命）；<strong>③ 职场可见度陷阱</strong>（多加一个流程和周会，老板看得见你的努力；砍掉无用流程，别人以为你啥也没干，出了岔子还得你背锅）。</p>
+
+      <!-- TED Cognitive Upgrade -->
+      <section class="ted-section" id="ted">
+        <h2>💡 TED 时刻 · 认知升维（Before vs. After）</h2>
+        <p style="margin-top:8px;">把镜头拉回你自己的电脑桌面、日程表和最近让你最累的一件事：效率低了就想再买一个新工具（加法），汇报不清晰就想再补三页数据（加法），生活太累还想再塞进一个周末打卡计划（加法）……</p>
+
+        <div class="model-banner">
+          <div class="model-name">今日带走的心智模型：减法优先透镜（The Subtraction-First Lens）</div>
+          <p style="margin:0; font-size:15px;">人类大脑默认把“优化”等同于“增加”。但最高级的破局，往往藏在被大脑自动屏蔽的“减法选项”里——而且实验证明，<strong>仅仅是有意识地提醒自己一次，就能把想到减法的概率从 41% 拉高到 61%。</strong></p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col before">
+            <div class="compare-head">读之前 · 旧认知（默认加法脑）</div>
+            <ul>
+              <li>遇到卡点第一问：“我还缺什么？要多加什么步骤或工具？”</li>
+              <li>越忙越焦虑，越想把日程表和清单塞得更满来找回掌控感。</li>
+              <li>潜意识觉得“写得长、流程全、做得满”才显得专业和努力。</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <div class="compare-head">读之后 · 新视角（减法优先透镜）</div>
+            <ul>
+              <li>先按暂停键，强制第一问：“<strong>拿掉哪一块，整体反而更稳？</strong>”</li>
+              <li>一旦感到过载，立刻警觉减法通道被锁死，<strong>越忙越要第一时间删减</strong>。</li>
+              <li>把复杂系统删到只剩核心承重墙，才是更高维的判断力与底气。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 24h Action Card -->
+      <section class="action-section" id="action">
+        <h2>⚡ 24 小时微改变行动卡（可点击勾选打卡）</h2>
+        <p style="font-size:14.5px; color:var(--muted); margin-top:4px;">别让这篇停留在“嗯，挺有道理”。明天 24 小时内，挑至少 1 个微动作真正试一次（勾选状态会自动保存在本地浏览器）：</p>
+
+        <label class="action-item" data-key="qitan002_a1">
+          <input type="checkbox" />
+          <div>
+            <div class="action-title">1. 晨间 30 秒 · 先写 1 条 Stop-Doing</div>
+            <div class="action-desc"><strong>当你明天早上列 To-Do List 之前 →</strong> 强迫自己在最顶上先写 1 件“今天决定不做 / 彻底砍掉”的事（如取消一个低效跟进、关掉一个噪音群通知）。</div>
+          </div>
+        </label>
+
+        <label class="action-item" data-key="qitan002_a2">
+          <input type="checkbox" />
+          <div>
+            <div class="action-title">2. 发送/汇报前 · 拆一块乐高法则</div>
+            <div class="action-desc"><strong>当你下次发长消息、写邮件或交方案点击发送前 →</strong> 停顿 10 秒，只问一句：“如果必须删掉 20%，删哪一块反而更清晰？”然后真的动手删掉它。</div>
+          </div>
+        </label>
+
+        <label class="action-item" data-key="qitan002_a3">
+          <input type="checkbox" />
+          <div>
+            <div class="action-title">3. 焦虑买新/加新开关 · 先减后加</div>
+            <div class="action-desc"><strong>当你因为焦虑想装新 App、收藏新课或加新流程时 →</strong> 规定自己必须先从现有列表里清理掉 1 个旧的，才允许装进 1 个新的。</div>
+          </div>
+        </label>
+
+        <div class="reflect-box">
+          <strong>🌙 今晚的灵魂自问：</strong>在你最近感到最累、最卡壳的那件事里，有没有一块像乐高屋顶角落那样——<strong>其实只要勇敢抽掉它，整个局面就会瞬间变平、变轻的“多余积木”？</strong>
+        </div>
+      </section>
+
+      <section class="sources">
+        <strong>考证与延伸来源</strong>
+        <ol>
+          <li>Adams, G. S., Converse, B. A., Hales, A. H., &amp; Klotz, L. E. (2021). <em>People systematically overlook subtractive changes.</em> <strong>Nature</strong>, 592, 258–261.</li>
+          <li>Klotz, L. (2021). <em>Subtract: The Untapped Science of Less.</em> Flatiron Books.</li>
+          <li>Monderman, H. &amp; Drachten Laweiplein Shared Space Project (early 2000s). 荷兰德拉赫滕“共享空间”无信号灯路口改造研究与欧洲城市规划评估（Project for Public Spaces 等公开资料）。</li>
+        </ol>
+      </section>
+
+      <!-- English Studio -->
+      <section class="lang-section lang-en" id="english">
+        <div class="lang-header">
+          <h2>🎧 English Studio · TED 风英文精粹与高频词块</h2>
+          <button class="quiz-btn" onclick="toggleTranslations()">一键隐藏/显示中文</button>
+        </div>
+
+        <div class="en-story">
+          <h4>Why Your Brain Forgets How to Subtract</h4>
+          <p>Picture a professor building a Lego bridge with his three-year-old son. One side is taller than the other. Instinctively, the engineer reaches for another brick to build up the shorter tower. Before he can find one, his toddler simply pulls a brick off the taller side—and levels the bridge in a second.</p>
+          <p>That tiny moment led to a landmark 2021 study in <em>Nature</em>. Researchers discovered that when we try to improve anything—a design, a schedule, even an organization—we overwhelmingly default to addition and systematically overlook subtraction. In one experiment, participants had to stabilize a Lego roof; adding pieces cost them money, while removing a single block was completely free. Yet nearly six out of ten people still chose to pay and add—until a simple reminder boosted subtractive solutions from 41% to 61%.</p>
+          <p>The culprit isn't stupidity; it's cognitive load. Addition pops into mind effortlessly, while subtraction forces us to imagine something that isn't there anymore. And the busier and more stressed we get, the harder it becomes to strip things away.</p>
+          <p style="margin-bottom:0;">So tomorrow, before you add another task, meeting, or rule to your day, pause for ten seconds and ask the question your brain always forgets: <em>What can I remove to make this better?</em></p>
+        </div>
+
+        <p class="translation"><strong>中文大意参考：</strong>想象一位教授和三岁儿子搭乐高桥，桥墩一高一低。工程师爸爸本能去找新积木垫高矮的一边，儿子却直接抽掉高的一块，一秒把桥拉平。这一幕催生了 2021 年《自然》重磅研究：人们想改进设计、日程或组织时，会压倒性地默认做加法而系统性忽视减法。实验中加积木要扣钱、拆积木免费，近六成人仍花钱做加法——直到一句简单提醒把减法率从 41% 提到 61%。原因在于认知负荷：越忙越累，越难剥离冗余。明天往生活塞进新任务或会议前，先停顿十秒问自己：拿掉什么，反而能让这一切变好？</p>
+
+        <h3>今日高频地道表达（7 组 · 思考与演讲高频）</h3>
+        <div class="expr-list">
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">default to (sth)</span>
+              <span class="expr-pos">动词短语</span>
+              <span class="translation">默认采用、不假思索退回旧习惯</span>
+            </div>
+            <div class="expr-ex">When we're under tight deadlines, we tend to default to old habits.</div>
+            <div class="translation">时间紧迫时，我们往往会不自觉退回老习惯。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">cognitive load</span>
+              <span class="expr-pos">名词短语</span>
+              <span class="translation">认知负荷（大脑的信息处理压力）</span>
+            </div>
+            <div class="expr-ex">Too many notifications create unnecessary cognitive load throughout the workday.</div>
+            <div class="translation">过多弹窗通知会在整个工作日制造不必要的认知负荷。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">strip away</span>
+              <span class="expr-pos">短语动词</span>
+              <span class="translation">剥离、去掉多余层级或装饰</span>
+            </div>
+            <div class="expr-ex">Once you strip away the jargon, the core idea is surprisingly simple.</div>
+            <div class="translation">一旦剥掉行话包装，核心观点简单得惊人。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">blind spot</span>
+              <span class="expr-pos">名词短语</span>
+              <span class="translation">认知盲区、盲点</span>
+            </div>
+            <div class="expr-ex">Every expert has a blind spot—that's why an outsider's perspective is so valuable.</div>
+            <div class="translation">每个专家都有盲区，所以局外人的视角才如此宝贵。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">counterintuitive</span>
+              <span class="expr-pos">形容词</span>
+              <span class="translation">反直觉的、出乎常识意料的</span>
+            </div>
+            <div class="expr-ex">Removing traffic lights to reduce accidents sounds counterintuitive, yet it worked in Drachten.</div>
+            <div class="translation">拆掉红绿灯来减少事故听起来很反直觉，但在德拉赫滕小镇竟然奏效了。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">pop into (one's) mind</span>
+              <span class="expr-pos">高频口语</span>
+              <span class="translation">突然跳进脑海、立刻浮现</span>
+            </div>
+            <div class="expr-ex">The first solution that pops into your mind isn't always the best one.</div>
+            <div class="translation">第一个跳进脑海的方案未必是最好的。</div>
+          </div>
+          <div class="expr-item">
+            <div class="expr-head">
+              <span class="expr-term">level (sth)</span>
+              <span class="expr-pos">动词活用</span>
+              <span class="translation">把……弄平；拉平差距</span>
+            </div>
+            <div class="expr-ex">Removing a single brick leveled the bridge immediately.</div>
+            <div class="translation">抽掉一块积木，桥面立刻平了。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Korean Daily Expressions -->
+      <section class="lang-section lang-kr" id="korean">
+        <div class="lang-header">
+          <h2>🇰🇷 한국어 데일리 표현 · 韩文日常高频词句摘录</h2>
+          <button class="quiz-btn" onclick="toggleTranslations()">自测模式切换</button>
+        </div>
+        <p style="font-size:14.5px; color:var(--muted); margin-top:0;">呼应今天“做减法、清空负担”的主题，攒下 <strong>6 个超高频词 + 4 句日常反思与聊天都能用的自然口语</strong>。</p>
+
+        <table class="kr-table">
+          <thead>
+            <tr><th>韩文</th><th>拼读参考</th><th>中文释义</th><th>日常使用感觉</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="kr-word">빼다</td><td class="kr-pron">ppae-da</td><td class="translation">减去、拿掉、去掉</td><td class="translation">点菜去葱/去冰、删事项超高频</td></tr>
+            <tr><td class="kr-word">더하다</td><td class="kr-pron">deo-ha-da</td><td class="translation">加上、增加</td><td class="translation">和 빼다 是一对黄金反义词</td></tr>
+            <tr><td class="kr-word">습관적으로</td><td class="kr-pron">seup-gwan-jeo-geu-ro</td><td class="translation">习惯性地、下意识地</td><td class="translation">聊自我觉察与习惯时超常用</td></tr>
+            <tr><td class="kr-word">부담</td><td class="kr-pron">bu-dam</td><td class="translation">负担、心理压力</td><td class="translation">韩剧和职场天天出现的词</td></tr>
+            <tr><td class="kr-word">오히려</td><td class="kr-pron">o-hi-ryeo</td><td class="translation">反而、倒不如说</td><td class="translation">表达反直觉结果的灵魂副词</td></tr>
+            <tr><td class="kr-word">비우다</td><td class="kr-pron">bi-u-da</td><td class="translation">清空、腾空</td><td class="translation">清空杯子、放空思绪或日程都能用</td></tr>
+          </tbody>
+        </table>
+
+        <h3>今日高频生活口语（4 句 · 自然敬语）</h3>
+
+        <div class="kr-card">
+          <div class="kr-sent">1. 바쁠수록 하나씩 빼는 게 중요해요.</div>
+          <div class="kr-pron">ba-ppeul-su-rok ha-na-ssik ppae-neun ge jung-yo-hae-yo.</div>
+          <div class="translation">中文：越忙的时候，越需要一件一件做减法。</div>
+          <div class="kr-tip">💡 小贴士：<code>-(으)ㄹ수록</code> 表示“越……越……”，<code>하나씩</code> 是“一个一个地”，非常适合说人生金句。</div>
+        </div>
+
+        <div class="kr-card">
+          <div class="kr-sent">2. 저도 모르게 습관적으로 자꾸 더하게 돼요.</div>
+          <div class="kr-pron">jeo-do mo-reu-ge seup-gwan-jeo-geu-ro ja-kku deo-ha-ge dwae-yo.</div>
+          <div class="translation">中文：我总是不知不觉、习惯性地老想往上加东西。</div>
+          <div class="kr-tip">💡 小贴士：<code>저도 모르게</code>（不知不觉）+ <code>자꾸</code>（老是），聊个人习惯极其地道。</div>
+        </div>
+
+        <div class="kr-card">
+          <div class="kr-sent">3. 불필요한 걸 없앴더니 오히려 더 잘 돼요.</div>
+          <div class="kr-pron">bul-pi-ryo-han geol eop-ssaet-deo-ni o-hi-ryeo deo jal dwae-yo.</div>
+          <div class="translation">中文：把没必要的东西去掉之后，反而进展得更顺了。</div>
+          <div class="kr-tip">💡 小贴士：<code>-았/었더니</code> 表示“做完某事后发现意想不到的结果”，搭配 <code>오히려</code>（反而）绝配。</div>
+        </div>
+
+        <div class="kr-card">
+          <div class="kr-sent">4. 오늘은 일정 하나만 비워 볼까요?</div>
+          <div class="kr-pron">o-neu-reun il-jeong ha-na-man bi-wo bol-kka-yo?</div>
+          <div class="translation">中文：今天要不试着把日程空出一项吧？</div>
+          <div class="kr-tip">💡 小贴士：<code>-아/어 볼까요?</code> 表示“要不要试着……呢？”，自言自语鼓励自己或提议都很柔和自然。</div>
+        </div>
+      </section>
+
+      <div class="footer-nav">
+        <span>《每日奇谈》v3.0 · 奇闻 × 实证 × TED认知跃迁 × 英韩精读</span>
+        <a class="btn" href="../每日奇谈-总目录.html">← 返回总目录书架</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('toggleThemeBtn');
+    const transBtn = document.getElementById('toggleTransBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    if (localStorage.getItem('daily_qitan_theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '暖纸浅色';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '暖纸浅色' : '深夜护眼';
+      localStorage.setItem('daily_qitan_theme', isDark ? 'dark' : 'light');
+    });
+
+    function toggleTranslations() {
+      const hidden = document.body.classList.toggle('hide-trans');
+      transBtn.textContent = hidden ? '自测：显示译文' : '自测：隐藏译文';
+    }
+    transBtn.addEventListener('click', toggleTranslations);
+
+    // Interactive 24h micro-action checkboxes persisted in localStorage
+    document.querySelectorAll('.action-item').forEach(item => {
+      const key = item.dataset.key;
+      const cb = item.querySelector('input[type="checkbox"]');
+      if (localStorage.getItem(key) === '1') {
+        cb.checked = true;
+        item.classList.add('done');
+      }
+      cb.addEventListener('change', () => {
+        item.classList.toggle('done', cb.checked);
+        localStorage.setItem(key, cb.checked ? '1' : '0');
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + '%';
+    });
+  </script>
+</body>
+</html>
